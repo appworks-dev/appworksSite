@@ -181,3 +181,10 @@ RewriteRule ^insights/?$ articles.php [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^article/([a-z0-9-]+)/?$ article.php?slug=$1 [L,QSA]
+
+# One grant project: /project/safe-age -> project.php?slug=safe-age
+# Singular "project", like "article": with MultiViews on, /projects/{slug}
+# could be negotiated to projects.html before the rewrite ever ran.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^project/([a-z0-9-]+)/?$ project.php?slug=$1 [L,QSA]

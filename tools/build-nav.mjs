@@ -90,6 +90,7 @@ const CURRENT = {
     'monitoring.html': 'products',
     'fronisa.html': 'products',
     'projects.html': 'grants',
+    'project.php': 'grants',
     'articles.php': 'insights',
     'articles.html': 'insights',
     'article.php': 'insights',
