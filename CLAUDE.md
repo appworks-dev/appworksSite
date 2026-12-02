@@ -9,13 +9,19 @@ Company marketing website for Appworks (https://app-works.app). Static HTML/CSS/
 ## Deployment
 
 ```bash
-# Push to GitHub, then deploy to WEB2:
-ssh web2 "cd /var/www/public/appworksapp/public_html && GIT_SSH_COMMAND='ssh -i /var/www/public/appworksapp/.ssh/id_rsa -o StrictHostKeyChecking=no' git pull origin main"
+# 1. Push to main on GitHub (remote "official"):
+git push official HEAD:main
+# 2. Deploy:
+ssh appworks-deploy appworks
 ```
+
+`appworks-deploy` is an alias in `~/.ssh/config` for `sitedeploy@142.132.147.177` with `~/.ssh/id_ed25519`. That account has no shell: it can run only `appworks` (pulls on every server behind the load balancer, WEB2 and WEB4) or `litteraworks` (litteraworks.com). Each server prints `now at <commit>`; check it matches what you pushed. Pulls are fast-forward only, and on any problem the command stops with an error without overwriting anything. Server host key: `SHA256:ySe/Vck06rR8iynOK0WZIV5KVaU9QN1UH83oLyqaK1E` (ED25519).
+
+The old `ssh web2 "... git pull"` route is not available from this machine, and it only reached one of the two backends anyway.
 
 No build step on the server — Apache + PHP-FPM (PHP 8.2) serve the files as they are, and `git pull` is the whole deploy. There *is* a build step locally: see **CSS/JS Stack** below. Compiled output (`css/tailwind.min.css`) is committed, which is what keeps the server side buildless.
 
-After deploying PHP changes, you may need to restart PHP-FPM to clear opcache: `ssh web2 "systemctl restart php8.2-fpm"`.
+After deploying PHP changes, PHP-FPM may need a restart to clear opcache. The deploy account cannot do that, so ask whoever administers the servers.
 
 ## Architecture
 
