@@ -873,6 +873,15 @@
                 <!-- Partner Logos Grid - Complete list (using central database) -->
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="anp" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="belga" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="ritzau" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="rts" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
@@ -933,16 +942,22 @@
                         <div data-partner="mozzart" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
-                        <div data-partner="vijesti" data-css="max-h-12 w-auto object-contain"></div>
-                    </div>
-                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="fonet" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="rtv-budva" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
-                        <div data-partner="nedeljnik" data-css="max-h-12 w-auto object-contain"></div>
+                        <div data-partner="bhrt" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="birn" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="demagog" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="kanal77" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="oslobodjenje" data-css="max-h-12 w-auto object-contain"></div>
@@ -984,12 +999,6 @@
                         <div data-partner="pc-press" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
-                        <div data-partner="alo" data-css="max-h-12 w-auto object-contain"></div>
-                    </div>
-                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
-                        <div data-partner="telegraf" data-css="max-h-12 w-auto object-contain"></div>
-                    </div>
-                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="tocka" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
@@ -1012,6 +1021,9 @@
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="radio-magnum" data-css="max-h-12 w-auto object-contain"></div>
+                    </div>
+                    <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
+                        <div data-partner="rtnk" data-css="max-h-12 w-auto object-contain"></div>
                     </div>
                     <div class="partner-logo-item flex items-center justify-center p-6 rounded-2xl glass-light smooth-transition hover:-translate-y-2">
                         <div data-partner="novi-tednik" data-css="max-h-12 w-auto object-contain"></div>
@@ -1110,10 +1122,11 @@
         const carouselPartners = [
             // 'star-gr' was here as well as 'star' — the same broadcaster twice, and
             // the star-gr file is invisible against this background.
+            'anp', 'belga', 'ritzau',
             'rts', 'ringier', 'hrt', 'danas', 'n1', 'media24', 'dan',
             'insajder', 'hanza-media', 'euronews', 'krik', 'dnevnik', 'rtcg',
-            'politika', 'nova-s', 'tanjug', 'italpress', 'star', 'rtv-budva',
-            'varadzinske', 'riportal', 'infovranjske', 'radio-magnum', 'novi-tednik', 'novski'
+            'politika', 'bhrt', 'birn', 'demagog', 'kanal77', 'nova-s', 'tanjug', 'italpress', 'star', 'rtv-budva',
+            'varadzinske', 'riportal', 'infovranjske', 'radio-magnum', 'rtnk', 'novi-tednik', 'novski'
         ];
 
         const carouselTrack = document.getElementById('media-carousel-track');
@@ -1124,7 +1137,9 @@
         carouselPartners.forEach(key => {
             const partner = PARTNERS[key];
             if (partner) {
-                imagesHtml += `<img loading="lazy" src="${partner.logo}" alt="${partner.name}">`;
+                // plate: a white tile behind dark artwork, as in partner-loader.js
+                const plate = partner.plate ? ' style="background:#FFFFFF;padding:0.35em 0.6em;border-radius:0.375rem"' : '';
+                imagesHtml += `<img loading="lazy" src="${partner.logo}" alt="${partner.name}"${plate}>`;
             }
         });
 

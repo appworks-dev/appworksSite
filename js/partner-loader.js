@@ -63,6 +63,12 @@
             img.style.width = 'auto';
             img.style.height = 'auto';
         }
+        // A white tile behind dark-on-transparent artwork (see partner-logos.js).
+        if (partner.plate) {
+            img.style.background = '#FFFFFF';
+            img.style.padding = '0.35em 0.6em';
+            img.style.borderRadius = '0.375rem';
+        }
         return img;
     }
 

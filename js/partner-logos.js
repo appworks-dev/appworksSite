@@ -141,13 +141,6 @@ const PARTNERS = {
         category: 'media',
         featured: true
     },
-    'vijesti': {
-        name: 'Vijesti',        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/logo-1-2.png?crop=true',
-        w: 353, h: 156,
-        url: '#',
-        category: 'media',
-        featured: true
-    },
     'tanjug': {
         name: 'Tanjug',
         logo: 'https://appworks.mpanel.app/image/cache/original/files/images/header-logo.png?crop=true',
@@ -288,21 +281,6 @@ const PARTNERS = {
         category: 'media',
         featured: false
     },
-    'alo': {
-        name: 'ALO',
-        logo: 'https://app-works.app/images/appworksPartners/Media/ALO.png',
-        w: 926, h: 521,
-        url: '#',
-        category: 'media',
-        featured: false
-    },
-    'telegraf': {
-        name: 'Telegraf',        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/maxresdefault-removebg-preview.png?crop=true',
-        w: 346, h: 108,
-        url: '#',
-        category: 'media',
-        featured: false
-    },
     'tocka': {
         name: 'Točka',
         logo: 'https://appworks.mpanel.app/image/cache/original/files/images/images-20-removebg-preview.png?crop=true',
@@ -315,22 +293,6 @@ const PARTNERS = {
         name: 'Telesport',
         logo: 'https://appworks.mpanel.app/image/cache/original/files/images/logotelesoprtwhite-382x235-1trans.png?crop=true',
         w: 382, h: 235,
-        url: '#',
-        category: 'media',
-        featured: false
-    },
-    'nedeljnik': {
-        name: 'Nedeljnik',
-        logo: 'https://app-works.app/images/appworksPartners/Media/nedeljnik-logo.png',
-        w: 1410, h: 301,
-        url: '#',
-        category: 'media',
-        featured: false
-    },
-    'astra': {
-        name: 'Astra',
-        logo: 'https://app-works.app/images/appworksPartners/Media/astra-logo.png',
-        w: 350, h: 161,
         url: '#',
         category: 'media',
         featured: false
@@ -371,14 +333,6 @@ const PARTNERS = {
         category: 'sports',
         featured: true
     },
-    'cedevita': {
-        name: 'Cedevita Olimpija',
-        logo: 'https://app-works.app/images/appworksPartners/Featured/Cedevita.png',
-        w: 225, h: 241,
-        url: '#',
-        category: 'sports',
-        featured: true
-    },
     'pao': {
         name: 'Panathinaikos',
         logo: 'https://app-works.app/images/appworksPartners/Featured/PAO.png',
@@ -395,26 +349,10 @@ const PARTNERS = {
         category: 'sports',
         featured: true
     },
-    'ksbih': {
-        name: 'KS BiH',
-        logo: 'https://app-works.app/images/appworksPartners/Sports/KSBIH.png',
-        w: 448, h: 1010,
-        url: '#',
-        category: 'sports',
-        featured: false
-    },
     'peristeri': {
         name: 'Peristeri',
         logo: 'https://appworks.mpanel.app/image/cache/original/files/images/8akygu1764154144.png?crop=true',
         w: 512, h: 512,
-        url: '#',
-        category: 'sports',
-        featured: false
-    },
-    'hrs': {
-        name: 'HRS',
-        logo: 'https://app-works.app/images/appworksPartners/Sports/HRS.png',
-        w: 1200, h: 572,
         url: '#',
         category: 'sports',
         featured: false
@@ -517,14 +455,6 @@ const PARTNERS = {
         category: 'media',
         featured: false
     },
-    'codigopro': {
-        name: 'Codigopro',
-        logo: 'https://app-works.app/images/appworksPartners/Media/Codigopro.png',
-        w: 259, h: 31,
-        url: '#',
-        category: 'media',
-        featured: false
-    },
     'dnevno-hr': {
         name: 'Dnevno HR',
         logo: 'https://app-works.app/images/appworksPartners/Media/Dnevno Hr.png',
@@ -588,6 +518,88 @@ const PARTNERS = {
         w: 61, h: 90,
         url: 'https://www.sam.org.rs/',
         category: 'media',
+        featured: true
+    },
+
+    // ==========================================
+    // ADDED 2026-12-02
+    // `plate: true` puts the logo on a white tile (see buildLogoImg in
+    // partner-loader.js): BIRN, Demagog and Kanal 77 are dark artwork on
+    // transparent and vanish on #200A24. The artwork itself is not altered.
+    // ==========================================
+    'anp': {
+        name: 'ANP',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/logo-blauw-wit-fea3bjpg-1200x630-1.png?crop=true',
+        w: 1200, h: 630,
+        url: 'https://www.anp.nl/',
+        category: 'media',
+        featured: true
+    },
+    'belga': {
+        name: 'Belga',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/belga-cmyk.png?crop=true',
+        w: 400, h: 196,
+        url: 'https://www.belga.be/',
+        category: 'media',
+        featured: true
+    },
+    'ritzau': {
+        name: 'Ritzau',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/ritzau-logo-symbol-1.png?crop=true',
+        w: 918, h: 196,
+        url: 'https://ritzau.com/',
+        category: 'media',
+        featured: true
+    },
+    'bhrt': {
+        name: 'BHRT',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/logo-of-bhrt-1998-svg.png?crop=true',
+        w: 1280, h: 427,
+        url: 'https://www.bhrt.ba/',
+        category: 'media',
+        featured: true
+    },
+    'birn': {
+        name: 'BIRN',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/birn-logo-700x479.png?crop=true',
+        w: 700, h: 479,
+        url: 'https://birn.eu.com/',
+        category: 'media',
+        plate: true,
+        featured: true
+    },
+    'demagog': {
+        name: 'Demagog',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/demagog-cele-logo-2022.png?crop=true',
+        w: 2000, h: 750,
+        url: 'https://demagog.cz/',
+        category: 'media',
+        plate: true,
+        featured: true
+    },
+    'kanal77': {
+        name: 'Kanal 77',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/samohitovi.png?crop=true',
+        w: 512, h: 512,
+        url: 'https://kanal77.mk/',
+        category: 'media',
+        plate: true,
+        featured: true
+    },
+    'rtnk': {
+        name: 'RTV Nikšić',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/rtnk-logopng.png?crop=true',
+        w: 503, h: 386,
+        url: 'https://rtnk.me/',
+        category: 'media',
+        featured: true
+    },
+    'mhf': {
+        name: 'Macedonian Handball Federation',
+        logo: 'https://appworks.mpanel.app/image/cache/original/files/images/images-30.png?crop=true',
+        w: 250, h: 316,
+        url: 'https://macedoniahandball.com.mk/',
+        category: 'sports',
         featured: true
     },
 };
