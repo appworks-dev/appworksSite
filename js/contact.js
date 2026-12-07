@@ -13,7 +13,8 @@ document.getElementById('contact-form').addEventListener('submit', async functio
                 name: form.name.value,
                 email: form.email.value,
                 subject: form.subject.value,
-                message: form.message.value + '\n\nSent from app-works.app'
+                message: form.message.value + '\n\nSent from app-works.app',
+                website: (form.elements.website || {}).value || ''
             })
         });
         const data = await res.json();

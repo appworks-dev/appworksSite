@@ -89,7 +89,7 @@ Design uses glassmorphism, animated gradient backgrounds, and noise texture over
 
 - Google Analytics: `G-LNLW0CSSLT`, GA4 property `397815344`. Every page loads it through `<script async src="/js/analytics.js">`, so a new page needs only that line; never paste the stock inline gtag block. The file fires only on the production hosts and labels suspected bots with the user property `suspected_bot`. About half of raw GA traffic is bots, so read `docs/TRAFFIC-ANALYSIS-2026-12-07.md` before quoting GA numbers. Contact-form success sends `generate_lead`.
 - Served through the Cloudflare proxy since 2026-12-07 (zone on the Free plan). The DNS token in `/home/ops/.cloudflare-token` can only change DNS records, not SSL mode, WAF or cache settings.
-- The contact form (`js/contact.js`) posts to Tarkin's `/contact` (separate repo), with a Cloudflare Turnstile token. The widget's public site key is `data-sitekey` in contact.html; its secret is `TURNSTILE_SECRET_KEY` in Tarkin's `.env`. litteraworks.com's two forms post to the same endpoint with the same widget, so a key change touches both sites and Tarkin.
+- The contact form (`js/contact.js`) posts to Tarkin's `/contact` (separate repo). Its bot protection is a hidden trap field, `website`: Tarkin silently drops any message that fills it, and emails likely spam with "[Spam?]" in the subject instead of rejecting it. litteraworks.com's two forms post to the same endpoint with the same field. A Cloudflare Turnstile version, unused for now, is on the branch `turnstile` in this repo, litteraworks-website and Tarkin.
 - Google Search Console verified via Cloudflare DNS TXT record
 - All pages have Open Graph, Twitter Cards, and canonical URL meta tags
 - article.php includes JSON-LD Article structured data

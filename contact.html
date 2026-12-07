@@ -527,6 +527,13 @@
                             <textarea id="ct-message" name="message" class="form-input" placeholder="What are you trying to solve?" required></textarea>
                         </div>
 
+                        <!-- Bot trap: hidden from people and screen readers. Bots that fill
+                             every field fill this too, and Tarkin then sends nothing. -->
+                        <div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden;">
+                            <label for="ct-website">Leave this field empty</label>
+                            <input id="ct-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <button type="submit" class="btn-submit w-full flex items-center justify-center gap-3">
                             <span>Send message</span>
                             <i class="bi bi-send-fill" aria-hidden="true"></i>
