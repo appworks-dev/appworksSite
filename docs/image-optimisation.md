@@ -60,26 +60,31 @@ also why it is 680 KB. Re-exporting at 8 bits would shrink it a lot, but it
 already has a WebP sibling so browsers are getting 116 KB and the PNG is only
 served to clients that cannot take WebP.
 
-## WebP: 5 files ready to upload, 13 not worth it
+## WebP: 5 files uploaded, 13 not worth it
 
-Only 2 of the 21 local logos had a `.webp` sibling. Five more are staged in the
-working copy at their destination paths, under `images/` — which is gitignored,
-so they will not deploy with `git pull` and need uploading the same way the PNGs
-were:
+Only 2 of the 21 local logos had a `.webp` sibling. Five more went live on WEB2
+and WEB4 on 30 Oct 2026. `images/` is gitignored, so they did not deploy with
+`git pull` and were uploaded the same way the PNGs were:
 
 | file | PNG | WebP | saving |
 |---|---|---|---|
-| `appworksPartners/Media/Ora De Sibiu.webp` | 178 KB | 26 KB | −84% |
-| `appworksPartners/Media/Oslobodjenje.webp` | 120 KB | 29 KB | −75% |
-| `appworksPartners/Featured/HKS.webp` | 108 KB | 71 KB | −32% |
-| `appworksPartners/Sports/futsal-partizan-logo.webp` | 99 KB | 51 KB | −48% |
-| `appworksPartners/Media/ALO.webp` | 78 KB | 10 KB | −86% |
-| **total** | **574 KB** | **188 KB** | **−386 KB** |
+| `appworksPartners/Media/Ora De Sibiu.webp` | 174 KB | 19 KB | −89% |
+| `appworksPartners/Media/Oslobodjenje.webp` | 117 KB | 23 KB | −81% |
+| `appworksPartners/Featured/HKS.webp` | 106 KB | 78 KB | −26% |
+| `appworksPartners/Sports/futsal-partizan-logo.webp` | 99 KB | 36 KB | −63% |
+| `appworksPartners/Media/ALO.webp` | 78 KB | 9 KB | −89% |
+| **total** | **574 KB** | **166 KB** | **−408 KB** |
 
-Each was checked by encoding, decoding the result, and comparing it to the
-source pixel by pixel: mean channel error at or below 1.6, no alpha error above
-8, and fewer than 0.4% of pixels off by more than 40. All five are visually
-indistinguishable from the PNG at render size.
+These were re-encoded from the live PNGs with Pillow (`method=6`,
+`alpha_quality=100`), taking the lowest quality that passed the gate, because the
+earlier staged copies were no longer on DEV. The gate decodes each result and
+compares it to the source pixel by pixel: mean channel error at or below 1.6, no
+alpha error above 8, and fewer than 0.4% of pixels off by more than 40. All five
+also matched the PNG in a side-by-side check by eye.
+
+The server sends WebP with no `Content-Type` header, including when a `.webp` is
+requested directly. `newsmax.webp` behaves the same way, and all five render in
+Chromium.
 
 A sixth, `Politika.webp`, was generated and then deliberately **discarded**. That
 logo is due to be replaced, and shipping a WebP sibling for it would trigger
