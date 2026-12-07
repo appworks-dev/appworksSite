@@ -98,7 +98,18 @@ Titles are the CMS titles.
 |---|---|--:|---|---|
 | 30 | [Turn Matchday Spikes Into Year-Round Fan Engagement](https://app-works.app/article/turn-matchday-spikes-into-year-round-fan-engagement) | 20 | digital transformation | This is where Appworks functions as a **digital transformation** partner, not a product vendor. |
 
-## How to add them
+## Status: applied 2026-12-07
+
+All 30 links were written into the article bodies in mPanel (the `contents` column of the
+appworks instance's `articles` table), so they are part of the articles themselves, not added by
+this site's code. Each link went into the planned sentence only, outside headings and existing
+links. The write went through the query builder, not the Article model, so no push notification,
+history row or `updated_at` change was triggered. The original bodies of the 22 changed articles
+are saved on WEB2 at `/root/backups/appworks-mpanel/aw-links-backup-20261207.json` (slug and
+`contents` per article id); restoring one is a single update of `contents` from that file.
+Verified on both backends: 30 of 30 links render.
+
+## How they were meant to be added
 
 **In mPanel (lasting):** open the article, select the text in the "Link this text" column, and
 link it to the full address, for example `https://app-works.app/sport.html`. Open it in the same

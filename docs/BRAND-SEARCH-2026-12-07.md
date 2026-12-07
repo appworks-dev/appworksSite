@@ -189,6 +189,10 @@ reference the same `@id` as publisher. about.html and contact.html get Breadcrum
 
 ## 6. Fix plan, prioritised
 
+**Done 2026-12-07:** (a)1 to (a)5 (commit 61848f5; `legalName` set to "APPWORKS DOO BEOGRAD" as on
+projects.html, `postalCode` left out until confirmed) and (b)2 (redirects in the appworks.mpanel.app
+vhost on WEB2 and WEB4). Still open: (a)6, (a)7 validation, and (b)1, 3 to 7.
+
 ### (a) Code changes in this repo
 
 1. **Host the logo on app-works.app** (`home.html:65`, `contact.html:42`, `article.php:526`).

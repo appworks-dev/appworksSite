@@ -95,4 +95,7 @@ Design uses glassmorphism, animated gradient backgrounds, and noise texture over
 - article.php includes JSON-LD Article structured data
 - home.html includes JSON-LD Organization structured data
 - The SEO/ directory holds Google Search Console exports, committed (CSVs and one zip). Newer data is easier to pull through the API: see docs/TRAFFIC-ANALYSIS-2026-12-07.md
+- The company logos are self-hosted in `/brand/` (`appworks-logo.png` for structured data and share images, `appworks-logo-white.png` for the header and footer). Don't point them back at appworks.mpanel.app: that host sends `X-Robots-Tag: noindex`, which disqualifies the logo for Google.
+- home.html and contact.html carry the same Organization node under `https://app-works.app/#organization`. Change both together; two different payloads under one `@id` contradict each other. Other pages only reference it by `@id`.
+- **appworks.mpanel.app** (the old company site, mPanel on WEB2 + WEB4) 301s its public pages here since 2026-12-07: `/` → `/`, `/page/blog` → `/insights`, `/page/{sport,media,contact,portfolio}` → the matching page, `/oneArticle/{id}/…` → `/article.php?id={id}` (which 301s to the slug). The rules are in its Apache vhost (`/etc/apache2/sites-available/appworks.mpanel.app-le-ssl.conf` on both servers, not synced between them), not in this repo. `/api`, `/image`, `/admin` and assets are untouched, because this site reads articles and images from there.
 - Broken URL patterns found in GSC are fixed by adding 301 redirects in .htaccess
