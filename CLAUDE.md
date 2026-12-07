@@ -92,5 +92,5 @@ Design uses glassmorphism, animated gradient backgrounds, and noise texture over
 - All pages have Open Graph, Twitter Cards, and canonical URL meta tags
 - article.php includes JSON-LD Article structured data
 - home.html includes JSON-LD Organization structured data
-- The SEO/ directory contains Google Search Console export data (gitignored CSVs)
+- The SEO/ directory holds Google Search Console exports, committed (CSVs and one zip). Newer data is easier to pull through the API: see docs/TRAFFIC-ANALYSIS-2026-12-07.md
 - Broken URL patterns found in GSC are fixed by adding 301 redirects in .htaccess
