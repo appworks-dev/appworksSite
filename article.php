@@ -118,6 +118,24 @@ function getCategoryName($categoryId) {
 }
 
 /**
+ * The article body without what mPanel's editor saved around it by mistake.
+ *
+ * 40 of 64 bodies (checked 2026-12-07) are a whole HTML page: a doctype, <html>,
+ * a <head> holding mPanel's debug toolbar (a stylesheet and script that 404 on
+ * every view, plus its styles) and a notification script from a CDN, then the
+ * article inside <body>. Only what is inside <body> is the article. The page
+ * already has its H1 (the title), so any H1 in the body becomes an H2.
+ */
+function cleanArticleBody(string $html): string
+{
+    if (preg_match('#<body\b[^>]*>(.*)</body>#is', $html, $m)) {
+        $html = $m[1];
+    }
+    $html = preg_replace('#<!DOCTYPE[^>]*>|</?html\b[^>]*>|<head\b[^>]*>.*?</head>|</?body\b[^>]*>#is', '', $html);
+    return preg_replace('#<(/?)h1\b#i', '<$1h2', $html);
+}
+
+/**
  * The meta description for an article with no entry in $seoOverrides.
  *
  * The CMS intro is written for readers, not for a search snippet: 29 of 62 ran past
@@ -1320,6 +1338,8 @@ function relatedCardImage(array $article): ?array
                 if ($content) {
                     // Decode HTML entities (mPanel stores content as HTML-encoded text)
                     $content = html_entity_decode($content, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+                    $content = cleanArticleBody($content);
 
                     // Fix image paths - use original to prevent cropping
                     $content = str_replace('/storage', 'https://appworks.mpanel.app/image/cache/original', $content);
