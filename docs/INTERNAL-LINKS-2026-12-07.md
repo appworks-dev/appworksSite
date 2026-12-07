@@ -139,3 +139,19 @@ the code leaves that article alone.
 In Search Console, compare `/sport.html` and `/fanfuel.html` impressions, clicks and average
 position for the four weeks after the links go live with the four weeks before. Links take
 effect only after Google recrawls the articles, usually one to four weeks.
+
+## Cross-site links, applied 2026-12-07
+
+11 more links in 10 mPanel articles, written the same way (query builder, as `appworks`, matched on the exact words before and after the link text, by article id because slugs are not unique: the clips article's slug also belongs to drafts 75-78). Backup: `/root/backups/appworks-mpanel/aw-links2-backup-20261207.json` on WEB2.
+
+| Article id | Link text | Target |
+|---|---|---|
+| 36, 43, 59, 60 | LitteraWorks / Litteraworks | https://litteraworks.com/ |
+| 38 | LitteraWorks AI Transcription Platform | https://litteraworks.com/ |
+| 44 | Litteraworks app | https://litteraworks.com/ |
+| 89 | LitteraWorks; Pčela | https://litteraworks.com/; https://pchela.app/ |
+| 94 | LitteraWorks | https://litteraworks.com/ |
+| 102 | Pchela | https://pchela.app/ |
+| 86 (shown on litteraworks.com) | AppWorks team | https://app-works.app/ |
+
+Article 93 already linked Pčela. All 11 were checked in the served HTML (both backends for app-works.app).
