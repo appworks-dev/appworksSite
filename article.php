@@ -74,6 +74,83 @@ $seoOverrides = [
     // entry once the field is corrected in mPanel.
     'unstructured-evidence-how-ai-makes-civic-accountability-readable' => [
         'title' => "How AI Processes Unstructured Evidence for Civic Accountability",
+    ],    // Search titles for articles whose CMS title runs past 65 characters, where
+    // Google cuts it off (added 2026-12-07). The page's H1 keeps the CMS title.
+    // Better long-term: put these in mPanel's SEO title field and drop them here.
+    'black-panther-on-the-polling-station-how-we-built-zmai-crtas-election-chatbot' => [
+        'title' => "How We Built ZmAI, CRTA's Election Chatbot",
+    ],
+    'ai-architecture-that-actually-fits-your-business' => [
+        'title' => "AI Assistants for Media: How to Avoid Vendor Lock-In",
+    ],
+    'why-publishers-are-turning-written-content-into-audio-and-how-to-do-it-right' => [
+        'title' => "Why Publishers Turn Articles Into Audio, and How to Do It",
+    ],
+    'why-sport-clubs-leagues-must-keep-pace-with-evolving-fans-expectation-for-instant-access-interactivity' => [
+        'title' => "Why Sports Fans Expect Instant Access, and How Clubs Keep Up",
+    ],
+    'how-automated-transcriptions-enhance-efficiency-for-media-companies' => [
+        'title' => "How Automated Transcription Saves Media Companies Time",
+    ],
+    'how-cedevita-olimpija-is-getting-smaller-sponsors-involved-more-through-their-mobile-app' => [
+        'title' => "Cedevita Olimpija: Smaller Sponsors Through the Club App",
+    ],
+    'how-fk-partizans-mobile-app-is-driving-fan-interaction-and-social-responsibility' => [
+        'title' => "FK Partizan's Mobile App: Fan Interaction and Social Causes",
+    ],
+    'cedevita-olimpijas-loyalty-app-is-revolutionizing-the-connection-between-sports-clubs-and-fans' => [
+        'title' => "Cedevita Olimpija's Loyalty App: How It Connects Fans",
+    ],
+    'driving-fan-interaction-and-social-responsibility-fk-partizan-belgrades-mobile-app' => [
+        'title' => "FK Partizan Belgrade App: Fan Engagement With a Cause",
+    ],
+    'ghanasoccernet-the-ultimate-football-news-app-for-ghana-football' => [
+        'title' => "Ghanasoccernet: The Football News App for Ghana Football",
+    ],
+    'krik-unveiling-crime-and-corruption-in-serbia-and-staying-ahead-of-the-competition-with-their-mobile-app' => [
+        'title' => "KRIK: Reaching Readers First When Others Copy Your Scoop",
+    ],
+    'breaking-the-print-barrier-how-dan-adapted-to-digital-media-trends' => [
+        'title' => "How DAN Built a Digital Business Without Abandoning Print",
+    ],
+    'premium-content-exclusive-sponsorship-the-cork-city-fc-mobile-app' => [
+        'title' => "Cork City FC App: Premium Content and Exclusive Sponsorship",
+    ],
+    'staying-up-to-date-with-european-integration-the-european-western-balkans-mobile-app' => [
+        'title' => "European Western Balkans App: EU Integration News on Mobile",
+    ],
+    'sport-1-the-ultimate-app-for-sports-fans-in-bosnia-and-herzegovina' => [
+        'title' => "Sport 1: The Sports Fan App for Bosnia and Herzegovina",
+    ],
+    'discover-the-best-of-croatian-handball-with-the-hrs-official-mobile-app' => [
+        'title' => "Croatian Handball Federation (HRS) Official Mobile App",
+    ],
+    'seha-league-mobile-app-exclusive-handball-content-through-fan-engagement-activities' => [
+        'title' => "SEHA League App: Handball Content and Fan Engagement",
+    ],
+    'get-personalized-news-and-stay-up-to-date-with-the-oslobodenje-app' => [
+        'title' => "Oslobođenje App: Personalised News, Always Up to Date",
+    ],
+    'politika-webshop-bringing-the-oldest-serbian-newspaper-to-your-fingertips' => [
+        'title' => "Politika Webshop: Serbia's Oldest Newspaper on Your Phone",
+    ],
+    'why-quizzes-trivia-and-polls-are-a-must-have-for-media-mobile-apps' => [
+        'title' => "Why Quizzes, Trivia and Polls Belong in Media Apps",
+    ],
+    'breaking-free-from-the-amazon-monopoly-how-publishers-are-finding-success-with-e-books-outside-the-ecosystem' => [
+        'title' => "E-Books Beyond Amazon: How Publishers Sell Directly",
+    ],
+    'croatian-basketball-association-app-for-croatian-basketball-fans' => [
+        'title' => "Croatian Basketball Federation App: Every League, One App",
+    ],
+    'live-notifications-boxscores-and-everything-a-greek-basketball-fan-needs' => [
+        'title' => "Greek Basketball App: Live Notifications and Box Scores",
+    ],
+    'we-have-added-custom-commercial-support-to-our-it-services-what-has-it-shown-after-6-months' => [
+        'title' => "Custom Commercial Support for IT Services: 6 Months In",
+    ],
+    '700-points-in-30-days-how-sat-hub-readers-earn-their-subscription' => [
+        'title' => "700 Points in 30 Days: SAT HUB Readers Earn a Subscription",
     ],
 ];
 
@@ -282,11 +359,11 @@ if ($articleData) {
 
     // Hand-written overrides first, then the fields editors fill in inside mPanel.
     $seoTitle = !empty($override['title']) ? $override['title'] : trim((string) ($articleData['seo_title'] ?? ''));
-    if ($seoTitle !== '') {
-        $pageTitle = htmlspecialchars($seoTitle) . " | Appworks";
-    } else {
-        $pageTitle = htmlspecialchars($articleData['title']) . " - Appworks";
-    }
+    // The brand suffix only when it still fits in the ~60 characters Google
+    // shows; on a long title it would only push the words that matter out.
+    $baseTitle = $seoTitle !== '' ? $seoTitle : trim((string) $articleData['title']);
+    $suffix = $seoTitle !== '' ? ' | Appworks' : ' - Appworks';
+    $pageTitle = htmlspecialchars($baseTitle) . (mb_strlen($baseTitle . $suffix) <= 60 ? $suffix : '');
 
     $metaDescription = !empty($override['description']) ? $override['description'] : articleMetaDescription($articleData);
     $pageDescription = htmlspecialchars($metaDescription);
