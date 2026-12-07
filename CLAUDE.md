@@ -87,7 +87,7 @@ Design uses glassmorphism, animated gradient backgrounds, and noise texture over
 
 ## SEO
 
-- Google Analytics: `G-LNLW0CSSLT`
+- Google Analytics: `G-LNLW0CSSLT`, GA4 property `397815344`. Every page loads it through `<script async src="/js/analytics.js">`, so a new page needs only that line; never paste the stock inline gtag block. The file fires only on the production hosts and labels suspected bots with the user property `suspected_bot`. About half of raw GA traffic is bots, so read `docs/TRAFFIC-ANALYSIS-2026-12-07.md` before quoting GA numbers. Contact-form success sends `generate_lead`.
 - Google Search Console verified via Cloudflare DNS TXT record
 - All pages have Open Graph, Twitter Cards, and canonical URL meta tags
 - article.php includes JSON-LD Article structured data

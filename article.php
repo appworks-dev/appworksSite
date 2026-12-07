@@ -441,14 +441,8 @@ function relatedCardImage(array $article): ?array
 <!doctype html>
 <html class="no-js" lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LNLW0CSSLT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-LNLW0CSSLT');
-    </script>
+    <!-- Google Analytics: production-only tag and bot labelling, see the file -->
+    <script async src="/js/analytics.js"></script>
     <title><?php echo $pageTitle; ?></title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
