@@ -30,15 +30,16 @@
     <!-- Open Graph -->
     <meta property="og:title" content="Insights on Media Tech, AI & Sports Digital | Appworks">
     <meta property="og:description" content="Research, analysis, and practical guides on media technology, AI, and digital sports.">
-    <meta property="og:image" content="https://appworks.mpanel.app/image/cache/original/files/images/appworks-logo.png">
+    <meta property="og:image" content="https://app-works.app/brand/appworks-logo.png">
     <meta property="og:url" content="https://app-works.app/insights">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Appworks">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Insights on Media Tech, AI & Sports Digital | Appworks">
     <meta name="twitter:description" content="Research, analysis, and practical guides on media technology, AI, and digital sports.">
-    <meta name="twitter:image" content="https://appworks.mpanel.app/image/cache/original/files/images/appworks-logo.png">
+    <meta name="twitter:image" content="https://app-works.app/brand/appworks-logo.png">
 
     <link rel="canonical" href="https://app-works.app/insights">
 
@@ -50,7 +51,7 @@
         "name": "Appworks Insights",
         "description": "Research, analysis, and practical guides on media asset management, AI transcription, fan engagement, digital publishing, and EU-funded innovation projects.",
         "url": "https://app-works.app/insights",
-        "publisher": {"@type": "Organization", "@id": "https://app-works.app/#organization", "name": "Appworks", "url": "https://app-works.app"}
+        "publisher": {"@type": "Organization", "@id": "https://app-works.app/#organization", "name": "Appworks", "url": "https://app-works.app/"}
     }
     </script>
 
@@ -348,7 +349,7 @@
         <nav class="aw-nav" aria-label="Main">
             <div class="aw-nav__inner">
                 <a class="aw-nav__logo" href="/" aria-label="Appworks home">
-                    <img src="https://appworks.mpanel.app/image/cache/original/files/images/appworks-beli-logo.png?crop=true" alt="Appworks" width="749" height="673">
+                    <img src="/brand/appworks-logo-white.png" alt="Appworks" width="749" height="673">
                 </a>
                 <ul class="aw-nav__list">
                 <li class="aw-nav__item">
@@ -474,7 +475,7 @@
         <div class="aw-scrim" hidden-until-open></div>
         <div class="aw-panel" id="aw-panel" role="dialog" aria-modal="true" aria-label="Site menu">
             <div class="aw-panel__head">
-                <a href="/" aria-label="Appworks home"><img src="https://appworks.mpanel.app/image/cache/original/files/images/appworks-beli-logo.png?crop=true" alt="Appworks" width="749" height="673"></a>
+                <a href="/" aria-label="Appworks home"><img src="/brand/appworks-logo-white.png" alt="Appworks" width="749" height="673"></a>
                 <button type="button" class="aw-panel__close" aria-label="Close menu">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
@@ -690,7 +691,7 @@ $firstCards = isset($_GET['category']) ? [] : array_values(array_filter(array_sl
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <!-- Column 1: Logo & Social -->
             <div>
-                <img loading="lazy" src="https://appworks.mpanel.app/image/cache/original/files/images/appworks-beli-logo.png?crop=true" alt="Appworks" class="h-16 w-auto mb-4" width="749" height="673">
+                <img loading="lazy" src="/brand/appworks-logo-white.png" alt="Appworks" class="h-16 w-auto mb-4" width="749" height="673">
                 <p class="text-gray-400 text-base leading-relaxed mb-6">Creative solutions for innovative partners.</p>
                 <div class="flex gap-3">
                     <a href="https://www.linkedin.com/company/appworks-d-o-o/" target="_blank" class="flex items-center justify-center w-10 h-10 rounded-lg smooth-transition glass-light hover:bg-vibrant-orange-600/20 text-gray-400 hover:text-vibrant-orange-600">

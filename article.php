@@ -166,7 +166,7 @@ if ($debug) {
 // Default meta values
 $pageTitle = "Article - Appworks";
 $pageDescription = "Appworks article view";
-$pageImage = "https://appworks.mpanel.app/image/cache/original/files/images/appworks-logo.png";
+$pageImage = "https://app-works.app/brand/appworks-logo.png";
 // Hardcoded rather than built from HTTP_HOST: the fallback canonical is what the
 // not-found page emits, and HTTP_HOST is attacker-controlled. Real articles set
 // this to the clean /article/{slug} URL further down.
@@ -618,7 +618,9 @@ function relatedCardImage(array $article): ?array
             'name'  => 'Appworks',
             'logo'  => [
                 '@type' => 'ImageObject',
-                'url'   => 'https://appworks.mpanel.app/image/cache/original/files/images/appworks-logo.png',
+                'url'    => 'https://app-works.app/brand/appworks-logo.png',
+                'width'  => 704,
+                'height' => 642,
             ],
         ],
         'mainEntityOfPage' => [
@@ -1124,7 +1126,7 @@ function relatedCardImage(array $article): ?array
         <nav class="aw-nav" aria-label="Main">
             <div class="aw-nav__inner">
                 <a class="aw-nav__logo" href="/" aria-label="Appworks home">
-                    <img src="https://appworks.mpanel.app/image/cache/original/files/images/appworks-beli-logo.png?crop=true" alt="Appworks" width="749" height="673">
+                    <img src="/brand/appworks-logo-white.png" alt="Appworks" width="749" height="673">
                 </a>
                 <ul class="aw-nav__list">
                 <li class="aw-nav__item">
@@ -1250,7 +1252,7 @@ function relatedCardImage(array $article): ?array
         <div class="aw-scrim" hidden-until-open></div>
         <div class="aw-panel" id="aw-panel" role="dialog" aria-modal="true" aria-label="Site menu">
             <div class="aw-panel__head">
-                <a href="/" aria-label="Appworks home"><img src="https://appworks.mpanel.app/image/cache/original/files/images/appworks-beli-logo.png?crop=true" alt="Appworks" width="749" height="673"></a>
+                <a href="/" aria-label="Appworks home"><img src="/brand/appworks-logo-white.png" alt="Appworks" width="749" height="673"></a>
                 <button type="button" class="aw-panel__close" aria-label="Close menu">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
@@ -1385,7 +1387,7 @@ function relatedCardImage(array $article): ?array
 </section>
 
 <!-- Featured Image -->
-<?php if ($articleData && $pageImage !== 'https://appworks.mpanel.app/image/cache/original/files/images/appworks-logo.png'): ?>
+<?php if ($articleData && $pageImage !== 'https://app-works.app/brand/appworks-logo.png'): ?>
 <section class="py-8" style="background: #200A24;">
     <div class="mx-auto px-6 lg:px-8" style="max-width: 1100px;">
         <div class="featured-image">
@@ -1517,7 +1519,7 @@ function relatedCardImage(array $article): ?array
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <!-- Column 1: Logo & Social -->
             <div>
-                <img loading="lazy" src="https://appworks.mpanel.app/image/cache/original/files/images/appworks-beli-logo.png?crop=true" alt="Appworks" class="h-16 w-auto mb-4" width="749" height="673">
+                <img loading="lazy" src="/brand/appworks-logo-white.png" alt="Appworks" class="h-16 w-auto mb-4" width="749" height="673">
                 <p class="text-gray-400 text-base leading-relaxed mb-6">Creative solutions for innovative partners.</p>
                 <div class="flex gap-3">
                     <a href="https://www.linkedin.com/company/appworks-d-o-o/" target="_blank" class="flex items-center justify-center w-10 h-10 rounded-lg smooth-transition glass-light hover:bg-vibrant-orange-600/20 text-gray-400 hover:text-vibrant-orange-600">
