@@ -527,10 +527,6 @@
                             <textarea id="ct-message" name="message" class="form-input" placeholder="What are you trying to solve?" required></textarea>
                         </div>
 
-                        <!-- Cloudflare Turnstile bot check, rendered by js/contact.js. data-sitekey is
-                             the widget's public key; empty = no check. Invisible unless Cloudflare wants a click. -->
-                        <div id="contact-turnstile" data-sitekey=""></div>
-
                         <button type="submit" class="btn-submit w-full flex items-center justify-center gap-3">
                             <span>Send message</span>
                             <i class="bi bi-send-fill" aria-hidden="true"></i>
@@ -664,6 +660,5 @@
     </footer>
 <script src="/js/nav.js" defer></script>
 <script src="/js/contact.js" defer></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=awTurnstileReady" defer></script>
 </body>
 </html>
