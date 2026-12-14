@@ -70,9 +70,9 @@ $articles = array_filter(appworks_cms_articles(0, 100), function ($article) use 
 $modified = appworks_cms_modified_dates(array_column($articles, 'slug'));
 
 // Project pages are listed only once they have their long description; until
-// then they carry a noindex (see the "body" note in lib/projects.php).
+// then they carry a noindex (see the "overview" note in lib/projects.php).
 foreach (require __DIR__ . '/lib/projects.php' as $projectSlug => $project) {
-    if (!empty($project['body'])) {
+    if (!empty($project['overview'])) {
         $staticPages[] = ['loc' => '/project/' . $projectSlug, 'files' => ['project.php', 'lib/projects.php'], 'changefreq' => 'monthly', 'priority' => '0.6'];
     }
 }

@@ -31,8 +31,8 @@ if (mb_strlen($desc) > 155) {
 }
 $pageTitle = $p['name'] . ' | Grant Projects | Appworks';
 
-// See the "body" note in lib/projects.php.
-$indexable = !empty($p['body']);
+// See the "overview" note in lib/projects.php.
+$indexable = !empty($p['overview']);
 ?>
 <!doctype html>
 <html class="no-js" lang="en">
@@ -152,6 +152,114 @@ $indexable = !empty($p['body']);
                 text-transform: uppercase;
                 margin: 0;
             }
+
+            .pd-label__aside { text-transform: none; letter-spacing: 0; font-weight: 600; }
+
+            .pd-main {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1rem, 2.5vw, 1.75rem);
+                min-width: 0;
+            }
+
+            /* Two classes, as above: .pd-panel alone would set the border back. */
+            .pd-panel.pd-panel--role {
+                background: rgba(255, 75, 54, 0.06);
+                border-color: rgba(255, 107, 80, 0.35);
+            }
+
+            @media (min-width: 960px) {
+                .pd-panel.pd-aside { position: sticky; top: calc(81px + 1.5rem); }
+            }
+
+            .pd-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 0.625rem;
+            }
+
+            .pd-list li {
+                position: relative;
+                padding-left: 1.25rem;
+                color: rgba(255, 255, 255, 0.78);
+                font-size: clamp(0.9375rem, 1.1vw, 1rem);
+                line-height: 1.6;
+            }
+
+            .pd-list li::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0.65em;
+                width: 0.4rem;
+                height: 0.4rem;
+                border-radius: 50%;
+                background: #FF6B50;
+            }
+
+            .pd-figures {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+                gap: clamp(0.75rem, 2vw, 1.25rem);
+            }
+
+            .pd-figures li {
+                display: flex;
+                flex-direction: column;
+                gap: 0.375rem;
+                padding: clamp(1rem, 2vw, 1.5rem);
+                border-radius: 1.25rem;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .pd-figures__value {
+                color: #FF6B50;
+                font-size: clamp(1.75rem, 3vw, 2.5rem);
+                font-weight: 900;
+                letter-spacing: -0.02em;
+                line-height: 1.1;
+            }
+
+            .pd-figures__label {
+                color: rgba(255, 255, 255, 0.72);
+                font-size: 0.875rem;
+                line-height: 1.45;
+            }
+
+            .pd-consortium {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+                gap: 0.75rem;
+            }
+
+            .pd-consortium li {
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                padding: 0.875rem 1rem;
+                border-radius: 1rem;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .pd-consortium li.is-us {
+                background: rgba(255, 75, 54, 0.08);
+                border-color: rgba(255, 107, 80, 0.4);
+            }
+
+            .pd-consortium__org { color: white; font-weight: 700; font-size: 0.9375rem; line-height: 1.35; }
+            .pd-consortium__meta { color: rgba(255, 255, 255, 0.55); font-size: 0.8125rem; }
+            .pd-consortium__note { margin: 1rem 0 0; color: rgba(255, 255, 255, 0.68); }
 
             /* the same definition list and chips as the cards on projects.html */
             .pj-meta {
@@ -502,40 +610,102 @@ $indexable = !empty($p['body']);
         </div>
     </section>
 
+<?php if ($p['figures']): ?>
+    <!-- ========================================= KEY FIGURES === -->
+    <section style="padding-bottom: clamp(1.5rem, 4vh, 2.5rem);">
+        <div class="aw-wrap">
+            <h2 class="pd-label" style="margin-bottom: 0.75rem;">Key figures<?= $p['figures_are_targets'] ? ' <span class="pd-label__aside">(project targets)</span>' : '' ?></h2>
+            <ul class="pd-figures">
+<?php foreach ($p['figures'] as [$value, $label]): ?>
+                <li><span class="pd-figures__value"><?= e($value) ?></span><span class="pd-figures__label"><?= e($label) ?></span></li>
+<?php endforeach; ?>
+            </ul>
+        </div>
+    </section>
+<?php endif; ?>
+
     <!-- ============================================ DETAILS === -->
     <section style="padding-bottom: clamp(3rem, 8vh, 6rem);">
         <div class="aw-wrap">
             <div class="pd-layout">
 
-                <div class="pd-panel">
-<?php if ($p['body']): ?>
-                    <h2 class="pd-label">About the project</h2>
-<?php foreach ($p['body'] as $para): ?>
-                    <p class="aw-body"><?= e($para) ?></p>
+                <div class="pd-main">
+<?php if ($p['overview']): ?>
+                    <div class="pd-panel">
+                        <h2 class="pd-label">About the project</h2>
+<?php foreach ($p['overview'] as $para): ?>
+                        <p class="aw-body"><?= e($para) ?></p>
 <?php endforeach; ?>
+                    </div>
 <?php endif; ?>
-                    <h2 class="pd-label"<?= $p['body'] ? ' style="margin-top: clamp(0.75rem, 2vh, 1.25rem);"' : '' ?>>Our role</h2>
-                    <p class="aw-h4" style="margin: 0;"><?= e($p['role']) ?></p>
+
+                    <div class="pd-panel pd-panel--role">
+                        <h2 class="pd-label">Our role</h2>
+                        <p class="aw-h4" style="margin: 0;"><?= e($p['role']) ?></p>
 <?php if ($p['contribution']): ?>
-                    <p class="aw-body"><?= e($p['contribution']) ?></p>
+                        <p class="aw-body"><?= e($p['contribution']) ?></p>
 <?php endif; ?>
-                    <ul class="pj-tags" aria-label="Focus areas">
+                        <ul class="pj-tags" aria-label="Focus areas">
 <?php foreach ($p['tags'] as $tag): ?>
-                        <li><?= e($tag) ?></li>
+                            <li><?= e($tag) ?></li>
 <?php endforeach; ?>
-                    </ul>
+                        </ul>
+                    </div>
+
+<?php if ($p['deliverables']): ?>
+                    <div class="pd-panel">
+                        <h2 class="pd-label">What the project delivers</h2>
+<?php if (!empty($p['deliverables_intro'])): ?>
+                        <p class="aw-body"><?= e($p['deliverables_intro']) ?></p>
+<?php endif; ?>
+                        <ul class="pd-list">
+<?php foreach ($p['deliverables'] as $item): ?>
+                            <li><?= e($item) ?></li>
+<?php endforeach; ?>
+                        </ul>
+<?php if (!empty($p['deliverables_outro'])): ?>
+                        <p class="aw-body"><?= e($p['deliverables_outro']) ?></p>
+<?php endif; ?>
+                    </div>
+<?php endif; ?>
+
+<?php if ($p['objectives']): ?>
+                    <div class="pd-panel">
+                        <h2 class="pd-label">Objectives</h2>
+                        <ul class="pd-list">
+<?php foreach ($p['objectives'] as $item): ?>
+                            <li><?= e($item) ?></li>
+<?php endforeach; ?>
+                        </ul>
+                    </div>
+<?php endif; ?>
+
+<?php if ($p['audience']): ?>
+                    <div class="pd-panel">
+                        <h2 class="pd-label">Who it is for</h2>
+<?php if (is_array($p['audience'])): ?>
+                        <ul class="pd-list">
+<?php foreach ($p['audience'] as $item): ?>
+                            <li><?= e($item) ?></li>
+<?php endforeach; ?>
+                        </ul>
+<?php else: ?>
+                        <p class="aw-body"><?= e($p['audience']) ?></p>
+<?php endif; ?>
+                    </div>
+<?php endif; ?>
                 </div>
 
-                <aside class="pd-panel" aria-label="Project facts">
+                <aside class="pd-panel pd-aside" aria-label="Project facts">
                     <h2 class="pd-label">At a glance</h2>
                     <dl class="pj-meta">
                         <dt>Role</dt><dd><?= e($p['role']) ?></dd>
-                        <dt>Period</dt><dd><?= e($p['period']) ?></dd>
+                        <dt>Period</dt><dd><?= e($p['dates'] ?: $p['period']) ?></dd>
                         <dt>Funding body</dt><dd><?= e($p['funding']) ?></dd>
-                        <dt>Call</dt><dd><?= e($p['call']) ?></dd>
                         <dt>Programme</dt><dd><?= e($p['programme']) ?></dd>
+                        <dt>Call</dt><dd><?= e($p['call']) ?></dd>
 <?php if ($p['reference']): ?>
-                        <dt>Reference</dt><dd><?= e($p['reference']) ?></dd>
+                        <dt><?= e($p['ref_label'] ?? 'Project number') ?></dt><dd><?= e($p['reference']) ?></dd>
 <?php endif; ?>
                     </dl>
 <?php if ($p['links']): ?>
@@ -548,6 +718,24 @@ $indexable = !empty($p['body']);
                 </aside>
 
             </div>
+
+<?php if ($p['consortium']): ?>
+            <!-- consortium, in the order the partners list it -->
+            <div style="margin-top: clamp(2rem, 5vh, 3.5rem);">
+                <h2 class="pd-label" style="margin-bottom: 0.75rem;"><?= count($p['consortium']) > 2 ? 'Consortium' : 'Partners' ?></h2>
+                <ul class="pd-consortium">
+<?php foreach ($p['consortium'] as [$org, $country, $note]): ?>
+                    <li<?= stripos($org, 'Appworks') === 0 ? ' class="is-us"' : '' ?>>
+                        <span class="pd-consortium__org"><?= e($org) ?></span>
+                        <span class="pd-consortium__meta"><?= e($country) ?><?= $note ? ' &middot; ' . e($note) : '' ?></span>
+                    </li>
+<?php endforeach; ?>
+                </ul>
+<?php if ($p['consortium_note']): ?>
+                <p class="aw-body pd-consortium__note"><?= e($p['consortium_note']) ?></p>
+<?php endif; ?>
+            </div>
+<?php endif; ?>
 
             <!-- previous / next, in the same chronological order as the list -->
             <nav class="pd-pager" aria-label="More projects" style="margin-top: clamp(2rem, 5vh, 3.5rem);">
